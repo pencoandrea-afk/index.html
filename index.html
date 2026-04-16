@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Supermercato Infestato - Introduzione</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #222;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #1b1b1b;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+    a.bottone {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #ff4444;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    a.bottone:hover {
+      background: #ff6666;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Supermercato Infestato</h1>
+  </header>
+  <main>
+    <h2>Introduzione</h2>
+    <p>
+      È una sera qualunque, ma per tre ragazzi di prima liceo – <strong>Fred</strong>, <strong>Jeb</strong> e 
+      <strong>Calzolaio</strong> – diventerà indimenticabile. 
+      Entrano in un supermercato per comprare qualche snack dopo scuola, ma le porte si chiudono alle loro spalle.
+    </p>
+    <p>
+      Le luci tremolano, gli scaffali scricchiolano e una voce misteriosa annuncia: 
+      “Per uscire dovrete dimostrare di usare la testa… proprio come a scuola”.
+    </p>
+    <p>
+      Il tuo compito è aiutarli a risolvere 11 enigmi legati al mondo della scuola (prima liceo), 
+      raccogliere oggetti utili e trovare l’uscita prima di esaurire le 3 vite.
+    </p>
+
+    <img src="https://images.unsplash.com/photo-1585325701954-8d1b1a6a5d0d" 
+     alt="Supermercato infestato">
+
+
+    <a class="bottone" href="escape.html">Entra nel supermercato</a>
+  </main>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Escape Room - Supermercato Infestato</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #222;
+      padding: 15px;
+      text-align: center;
+    }
+    #gioco {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 20px auto;
+      gap: 20px;
+      padding: 20px;
+    }
+    #area-enigma, #area-stato {
+      background: #1b1b1b;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+    #area-enigma {
+      flex: 2;
+      min-width: 300px;
+    }
+    #area-stato {
+      flex: 1;
+      min-width: 250px;
+    }
+    #domanda {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    #descrizione {
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      color: #ddd;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: none;
+      background: #ff4444;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #ff6666;
+    }
+    #feedback {
+      margin-top: 10px;
+      min-height: 20px;
+    }
+    #vite span {
+      font-size: 1.4rem;
+      margin-right: 4px;
+    }
+    #inventario ul {
+      list-style: square;
+      padding-left: 20px;
+    }
+    #inventario li {
+      margin-bottom: 4px;
+    }
+    img.scena {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Escape Room: Supermercato Infestato</h1>
+    <p>Aiuta Fred, Jeb e Calzolaio a uscire! 11 enigmi, 3 vite, oggetti da raccogliere.</p>
+  </header>
+
+  <div id="gioco">
+    <section id="area-enigma">
+      <img class="scena" id="immagine-scena" src="https://via.placeholder.com/800x250?text=Ingresso+del+supermercato" alt="Scena escape room">
+      <h2 id="titolo-enigma">Enigma 1</h2>
+      <p id="descrizione"></p>
+      <p id="domanda"></p>
+      <input type="text" id="risposta" placeholder="Scrivi la risposta qui...">
+      <button id="btn-invia">Invia risposta</button>
+      <div id="feedback"></div>
+    </section>
+
+    <aside id="area-stato">
+      <h3>Stato partita</h3>
+      <p><strong>Vite:</strong> <span id="vite"></span></p>
+      <p><strong>Enigma:</strong> <span id="numero-enigma"></span>/11</p>
+
+      <h3>Inventario</h3>
+      <div id="inventario">
+        <ul id="lista-inventario">
+          <!-- Oggetti raccolti -->
+        </ul>
+      </div>
+
+      <h3>Personaggi</h3>
+      <p>• Fred – il più razionale</p>
+      <p>• Jeb – quello creativo</p>
+      <p>• Calzolaio – quello che fa battute anche nei momenti peggiori</p>
+    </aside>
+  </div>
+
+  <script>
+const enigmi = [
+  {
+    titolo: "Enigma 1 - Il volantino di matematica",
+    descrizione: "All'ingresso, Fred trova un volantino con scritto: 'In una classe ci sono 20 studenti. 12 studiano latino, 8 studiano greco, 5 studiano entrambi. Quanti studenti non studiano né latino né greco?'.",
+    domanda: "Quanti studenti non studiano né latino né greco?",
+    risposta: "5",
+    oggetto: "Volantino di matematica",
+    immagine: "https://images.unsplash.com/photo-1585325701954-8d1b1a6a5d0d"
+  },
+  {
+    titolo: "Enigma 2 - Lo scaffale di italiano",
+    descrizione: "Jeb nota uno scaffale pieno di quaderni con frasi sottolineate. Su un cartello c'è scritto: 'Trova il complemento oggetto: “Fred compra le merendine”.'",
+    domanda: "Qual è il complemento oggetto nella frase?",
+    risposta: "le merendine",
+    oggetto: "Quaderno di italiano",
+    immagine: "https://images.unsplash.com/photo-1519681393784-d120267933ba"
+  },
+  {
+    titolo: "Enigma 3 - Il codice di storia",
+    descrizione: "Calzolaio trova una scatola chiusa con un codice a 4 cifre. Sopra c'è scritto: 'Anno della scoperta dell'America'.",
+    domanda: "Scrivi l'anno in cifre.",
+    risposta: "1492",
+    oggetto: "Mappa storica",
+    immagine: "https://images.unsplash.com/photo-1529070538774-1843cb3265df"
+  },
+  {
+    titolo: "Enigma 4 - Il problema di fisica",
+    descrizione: "Nel reparto bevande c'è un cartello: 'Una bottiglia cade da un banco alto 1 metro. Trascurando l’aria, la sua accelerazione è…'.",
+    domanda: "Come si chiama l'accelerazione con cui cade un corpo vicino alla Terra? (una parola)",
+    risposta: "gravità",
+    oggetto: "Righello di fisica",
+    immagine: "https://images.unsplash.com/photo-1580910051074-7c7c13c3c7e0"
+  },
+  {
+    titolo: "Enigma 5 - L'indovinello di inglese",
+    descrizione: "Su una lavagnetta vicino alle casse c'è scritto: 'Traduci in inglese: “scuola”.'",
+    domanda: "Scrivi la parola inglese per 'scuola'.",
+    risposta: "school",
+    oggetto: "Dizionario tascabile",
+    immagine: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b"
+  },
+  {
+    titolo: "Enigma 6 - Il carrello di geometria",
+    descrizione: "Fred vede un disegno su un carrello: un triangolo con tutti i lati uguali.",
+    domanda: "Come si chiama un triangolo con tutti i lati uguali? (una parola)",
+    risposta: "equilatero",
+    oggetto: "Squadra di geometria",
+    immagine: "https://images.unsplash.com/photo-1509223197845-458d87318791"
+  },
+  {
+    titolo: "Enigma 7 - Il codice di latino",
+    descrizione: "Jeb trova un biglietto con scritto: 'In latino “magister” significa…'.",
+    domanda: "Cosa significa 'magister' in italiano? (una parola, maschile singolare)",
+    risposta: "maestro",
+    oggetto: "Vocabolario di latino",
+    immagine: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f"
+  },
+  {
+    titolo: "Enigma 8 - Il rebus di scienze",
+    descrizione: "Nel reparto frutta c'è un cartello: 'Sono fatto di cellule, respiro, cresco. Cosa sono?'.",
+    domanda: "Rispondi con una parola generica che ti descrive: sei un essere…",
+    risposta: "vivente",
+    oggetto: "Microscopio giocattolo",
+    immagine: "https://images.unsplash.com/photo-1506806732259-39c2d0268443"
+  },
+  {
+    titolo: "Enigma 9 - Il mistero di arte",
+    descrizione: "Calzolaio guarda un poster con un quadro famoso: la Gioconda.",
+    domanda: "Come si chiama il pittore che ha dipinto la Gioconda? (nome e cognome)",
+    risposta: "leonardo da vinci",
+    oggetto: "Tavolozza di colori",
+    immagine: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b"
+  },
+  {
+    titolo: "Enigma 10 - Il diario di filosofia",
+    descrizione: "Su un diario c'è scritto: 'Conosci te stesso'. Fred ricorda che è una frase famosa.",
+    domanda: "In quale materia si studiano frasi come 'Conosci te stesso'? (una parola)",
+    risposta: "filosofia",
+    oggetto: "Diario filosofico",
+    immagine: "https://images.unsplash.com/photo-1519681393784-d120267933ba"
+  },
+  {
+    titolo: "Enigma 11 - L'uscita",
+    descrizione: "Arrivati alle porte automatiche, trovano un tablet con scritto: 'Per uscire, scrivi la parola che riassume tutto ciò che avete usato finora: ciò che si impara a scuola'.",
+    domanda: "Scrivi una parola che riassume ciò che si impara a scuola (es. 'sapere', 'conoscenza').",
+    risposta: "conoscenza",
+    oggetto: "Chiave dell'uscita",
+    immagine: "https://images.unsplash.com/photo-1585325701954-8d1b1a6a5d0d"
+  }
+];
+</script>
+
+
+    let indiceEnigma = 0;
+    let vite = 3;
+    const maxEnigmi = enigmi.length;
+    const viteEl = document.getElementById('vite');
+    const numeroEnigmaEl = document.getElementById('numero-enigma');
+    const titoloEnigmaEl = document.getElementById('titolo-enigma');
+    const descrizioneEl = document.getElementById('descrizione');
+    const domandaEl = document.getElementById('domanda');
+    const rispostaInput = document.getElementById('risposta');
+    const feedbackEl = document.getElementById('feedback');
+    const listaInventario = document.getElementById('lista-inventario');
+    const immagineScena = document.getElementById('immagine-scena');
+    const btnInvia = document.getElementById('btn-invia');
+
+    function aggiornaVite() {
+      viteEl.innerHTML = '';
+      for (let i = 0; i < vite; i++) {
+        viteEl.innerHTML += '❤️';
+      }
+      for (let i = vite; i < 3; i++) {
+        viteEl.innerHTML += '🖤';
+      }
+    }
+
+    function mostraEnigma() {
+      const e = enigmi[indiceEnigma];
+      titoloEnigmaEl.textContent = e.titolo;
+      descrizioneEl.textContent = e.descrizione;
+      domandaEl.textContent = e.domanda;
+      numeroEnigmaEl.textContent = indiceEnigma + 1;
+      immagineScena.src = e.immagine;
+      rispostaInput.value = '';
+      feedbackEl.textContent = '';
+    }
+
+    function aggiungiOggettoInventario(nome) {
+      const li = document.createElement('li');
+      li.textContent = nome;
+      listaInventario.appendChild(li);
+    }
+
+    function gameOver() {
+      alert("Hai perso tutte le vite! Il supermercato resta infestato… Riprova.");
+      window.location.href = "index.html";
+    }
+
+    function vittoria() {
+      alert("Complimenti! Hai aiutato Fred, Jeb e Calzolaio a uscire dal supermercato infestato!");
+      localStorage.setItem('escape_completata', 'true');
+      window.location.href = "finale.html";
+    }
+
+    btnInvia.addEventListener('click', () => {
+      const rispostaUtente = rispostaInput.value.trim().toLowerCase();
+      const rispostaCorretta = enigmi[indiceEnigma].risposta.toLowerCase();
+
+      if (!rispostaUtente) {
+        feedbackEl.textContent = "Scrivi una risposta prima di continuare.";
+        feedbackEl.style.color = "orange";
+        return;
+      }
+
+      if (rispostaUtente === rispostaCorretta) {
+        feedbackEl.textContent = "Corretto! Hai trovato un oggetto: " + enigmi[indiceEnigma].oggetto;
+        feedbackEl.style.color = "lightgreen";
+        aggiungiOggettoInventario(enigmi[indiceEnigma].oggetto);
+
+        setTimeout(() => {
+          indiceEnigma++;
+          if (indiceEnigma >= maxEnigmi) {
+            vittoria();
+          } else {
+            mostraEnigma();
+          }
+        }, 800);
+      } else {
+        vite--;
+        aggiornaVite();
+        feedbackEl.textContent = "Risposta sbagliata! Hai perso una vita.";
+        feedbackEl.style.color = "red";
+        if (vite <= 0) {
+          setTimeout(gameOver, 800);
+        }
+      }
+    });
+
+    // Permetti invio con tasto Invio
+    rispostaInput.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') {
+        btnInvia.click();
+      }
+    });
+
+    // Inizializzazione
+    aggiornaVite();
+    mostraEnigma();
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Uscita dal Supermercato</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #101820;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #1b1b1b;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    a {
+      color: #ff6666;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Ce l'hai fatta!</h1>
+    <p id="messaggio"></p>
+
+    <img src="https://www.amazon.it/Divertente-biglietto-partenza-pensionamento-congratulazioni/dp/B0C9FNHJVG"
+     alt="Congratulazioni">
+
+
+    <p style="margin-top:20px;">
+      Vuoi rigiocare? Torna alla <a href="index.html">pagina iniziale</a>.
+    </p>
+  </main>
+
+  <script>
+    const completata = localStorage.getItem('escape_completata');
+    const messaggioEl = document.getElementById('messaggio');
+
+    if (completata === 'true') {
+      messaggioEl.textContent = "Fred, Jeb e Calzolaio escono finalmente nel parcheggio notturno. "
+        + "Ridono, si prendono in giro per gli errori e si rendono conto che, alla fine, "
+        + "tutte le materie studiate a scuola sono servite davvero a qualcosa.";
+    } else {
+      messaggioEl.textContent = "Sembra che tu non abbia ancora completato l'escape room... "
+        + "Torna indietro e prova a uscire dal supermercato infestato!";
+    }
+  </script>
+</body>
+</html>
